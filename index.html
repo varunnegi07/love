@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff6b9d;
+      animation: float 6s ease-in-out infinite;
+      opacity: 0.6;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .heart:hover { transform: scale(1.5); }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { transform: translateY(-30px) scale(1.1); opacity: 0.3; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px;
+      max-width: 550px;
+      width: 100%;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      color: #aaa;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+      color: white;
+      border: none;
+    }
+
+    .tab:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .game-section { display: none; }
+    .game-section.active { display: block; }
+
+    .rose {
+      font-size: 70px;
+      animation: sway 3s ease-in-out infinite;
+      display: inline-block;
+      cursor: grab;
+      transition: transform 0.3s;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3rem;
+      color: #fff;
+      margin: 15px 0;
+      text-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+      cursor: pointer;
+    }
+
+    .message-line {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s ease;
+      color: #ccc;
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+
+    .message-line.visible { opacity: 1; transform: translateY(0); }
+
+    .patience-bar {
+      width: 180px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      margin: 15px auto;
+      overflow: hidden;
+    }
+
+    .patience-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b9d, #ff8a80);
+      border-radius: 8px;
+      transition: width 0.3s;
+    }
+
+    .patience-text {
+      color: #aaa;
+      font-size: 0.85rem;
+    }
+
+    .options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-forgive {
+      background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+      color: white;
+      box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+    }
+
+    .btn-forgive:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 30px rgba(255, 107, 157, 0.6);
+    }
+
+    .btn-still-mad {
+      background: rgba(255, 255, 255, 0.1);
+      color: #aaa;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-still-mad:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    .result {
+      margin-top: 25px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .result h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #ff6b9d;
+    }
+
+    .kiss {
+      font-size: 50px;
+      animation: bounce 1s ease infinite;
+      cursor: pointer;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .combo-text {
+      position: fixed;
+      color: #ff6b9d;
+      font-size: 1.3rem;
+      font-weight: bold;
+      pointer-events: none;
+      animation: comboFade 1s ease-out forwards;
+      z-index: 200;
+    }
+
+    @keyframes comboFade {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-50px) scale(1.5); }
+    }
+
+    .swipe-hint {
+      color: #666;
+      font-size: 0.85rem;
+      margin-top: 15px;
+    }
+
+    .click-counter {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 107, 157, 0.2);
+      padding: 8px 15px;
+      border-radius: 15px;
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    /* Game Styles */
+    .game-area {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 15px 0;
+      min-height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.5rem;
+      color: #ff6b9d;
+      margin-bottom: 15px;
+    }
+
+    .game-score {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .game-timer {
+      color: #ff6b9d;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .heart-target {
+      position: absolute;
+      font-size: 35px;
+      cursor: pointer;
+      animation: pulse 0.5s ease-in-out infinite;
+      transition: transform 0.2s;
+    }
+
+    .heart-target:hover { transform: scale(1.3); }
+    .heart-target:active { transform: scale(0.8); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .memory-card {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      transition: all 0.3s;
+      transform-style: preserve-3d;
+    }
+
+    .memory-card.flipped {
+      background: rgba(255, 107, 157, 0.3);
+      transform: rotateY(180deg);
+    }
+
+    .memory-card.matched {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    .unscramble-area {
+      margin: 20px 0;
+    }
+
+    .scrambled-word {
+      font-size: 2rem;
+      color: #fff;
+      letter-spacing: 8px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .unscramble-input {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.1rem;
+      text-align: center;
+      outline: none;
+      width: 200px;
+    }
+
+    .unscramble-input::placeholder { color: #666; }
+
+    .unscramble-btn {
+      display: block;
+      margin: 15px auto 0;
+      padding: 10px 30px;
+      background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .word-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .word-option {
+      padding: 8px 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      color: #ccc;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .word-option:hover {
+      background: rgba(255, 107, 157, 0.3);
+      color: #fff;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .progress-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-dot.active {
+      background: #ff6b9d;
+    }
+
+    .progress-dot.complete {
+      background: #4caf50;
+    }
+
+    .game-complete {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      z-index: 100;
+    }
+
+    .game-complete h3 {
+      color: #ff6b9d;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+    }
+
+    .game-complete p {
+      color: #ccc;
+      margin: 10px 0;
+    }
+
+    .reward-btn {
+      margin-top: 15px;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .wobble-rose {
+      animation: wobble 0.5s ease-in-out;
+    }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-15deg); }
+      50% { transform: rotate(15deg); }
+      75% { transform: rotate(-10deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts"></div>
+  <div class="click-counter" id="clickCounter">❤️ 0</div>
+
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('apology')">🌹 Apology</div>
+      <div class="tab" onclick="switchTab('catcher')">🎯 Heart Catcher</div>
+      <div class="tab" onclick="switchTab('memory')">🧠 Memory Match</div>
+      <div class="tab" onclick="switchTab('word')">🔤 Love Words</div>
+    </div>
+
+    <!-- Apology Section -->
+    <div class="game-section active" id="apology">
+      <div class="rose" id="rose">🌹</div>
+      <h1>I'm Sorry</h1>
+      
+      <p class="message-line visible">I know I made a mistake...</p>
+      <p class="message-line" id="msg2">And I'm truly sorry from the bottom of my heart.</p>
+      <p class="message-line" id="msg3">You mean everything to me 💕</p>
+
+      <div class="patience-bar">
+        <div class="patience-fill" id="patienceFill"></div>
+      </div>
+      <p class="patience-text">Click the rose to show you're sorry!</p>
+
+      <div class="options" id="options">
+        <button class="btn btn-forgive" onclick="forgive()">I Forgive You ❤️</button>
+        <button class="btn btn-still-mad" onclick="stillMad()">Still Mad 😅</button>
+      </div>
+
+      <div class="result hidden" id="result">
+        <div class="kiss">💋</div>
+        <h2>I Love You!</h2>
+        <p class="swipe-hint">Thank you for giving me another chance ❤️</p>
+      </div>
+    </div>
+
+    <!-- Heart Catcher Game -->
+    <div class="game-section" id="catcher">
+      <div class="game-title">🎯 Catch the Hearts!</div>
+      <div class="game-score">Score: <span id="catcherScore">0</span></div>
+      <div class="game-timer">Time: <span id="catcherTimer">30</span>s</div>
+      <div class="game-area" id="catcherArea"></div>
+      <p class="swipe-hint">Click as many hearts as you can!</p>
+    </div>
+
+    <!-- Memory Match Game -->
+    <div class="game-section" id="memory">
+      <div class="game-title">🧠 Love Memory</div>
+      <div class="game-score">Moves: <span id="memoryMoves">0</span></div>
+      <div class="game-score">Pairs: <span id="memoryPairs">0</span>/8</div>
+      <div class="game-area">
+        <div class="memory-grid" id="memoryGrid"></div>
+      </div>
+      <button class="unscramble-btn" onclick="restartMemory()">Restart</button>
+    </div>
+
+    <!-- Word Unscramble Game -->
+    <div class="game-section" id="word">
+      <div class="game-title">🔤 Unscramble the Love Words!</div>
+      <div class="progress-dots">
+        <div class="progress-dot active" id="word1"></div>
+        <div class="progress-dot" id="word2"></div>
+        <div class="progress-dot" id="word3"></div>
+        <div class="progress-dot" id="word4"></div>
+        <div class="progress-dot" id="word5"></div>
+      </div>
+      <div class="game-timer">Word <span id="currentWord">1</span>/5</div>
+      <div class="unscramble-area">
+        <div class="scrambled-word" id="scrambledWord">???</div>
+        <input type="text" class="unscramble-input" id="wordInput" placeholder="Type answer...">
+        <button class="unscramble-btn" onclick="checkWord()">Check</button>
+      </div>
+      <p class="swipe-hint" id="wordHint">Hint: A special word for you ❤️</p>
+    </div>
+  </div>
+
+  <script>
+    let clickCount = 0;
+    let patience = 0;
+    let currentTab = 'apology';
+
+    // Apology functions
+    const rose = document.getElementById('rose');
+    rose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clickCount++;
+      patience = Math.min(patience + 8, 100);
+      document.getElementById('clickCounter').innerText = '❤️ ' + clickCount;
+      document.getElementById('patienceFill').style.width = patience + '%';
+      
+      rose.classList.remove('wobble-rose');
+      void rose.offsetWidth;
+      rose.classList.add('wobble-rose');
+
+      if (patience >= 50 && !document.getElementById('msg2').classList.contains('visible')) {
+        document.getElementById('msg2').classList.add('visible');
+      }
+      if (patience >= 80 && !document.getElementById('msg3').classList.contains('visible')) {
+        document.getElementById('msg3').classList.add('visible');
+      }
+
+      createFloatingText(['I love you!', 'Sorry!', '❤️', 'Forgive me?'][Math.floor(Math.random() * 4)]);
+    });
+
+    function createFloatingText(text) {
+      const el = document.createElement('div');
+      el.className = 'combo-text';
+      el.innerText = text;
+      el.style.left = (Math.random() * 40 + 30) + '%';
+      el.style.top = '60%';
+      document.querySelector('.container').appendChild(el);
+      setTimeout(() => el.remove(), 1000);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.game-section').forEach(s => s.classList.remove('active'));
+      document.querySelector(`.tab:nth-child(${tab === 'apology' ? 1 : tab === 'catcher' ? 2 : tab === 'memory' ? 3 : 4})`).classList.add('active');
+      document.getElementById(tab).classList.add('active');
+      currentTab = tab;
+      
+      if (tab === 'catcher') startCatcherGame();
+      if (tab === 'memory') initMemory();
+      if (tab === 'word') initWordGame();
+    }
+
+    function forgive() {
+      if (patience < 50) {
+        alert("🥺 Show some more effort first! Click the rose more!");
+        return;
+      }
+      document.getElementById('options').classList.add('hidden');
+      document.querySelector('.patience-bar').style.display = 'none';
+      document.querySelector('.patience-text').style.display = 'none';
+      document.getElementById('result').classList.remove('hidden');
+      celebrate();
+    }
+
+    function stillMad() {
+      patience = Math.max(patience - 15, 0);
+      document.getElementById('patienceFill').style.width = patience + '%';
+      alert("🥺 I'll keep trying! Play some games to earn forgiveness!");
+    }
+
+    function celebrate() {
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const item = document.createElement('div');
+          item.innerHTML = ['💕', '💖', '❤️', '💗', '🌹'][Math.floor(Math.random() * 5)];
+          item.style.position = 'fixed';
+          item.style.left = Math.random() * 100 + '%';
+          item.style.top = '-30px';
+          item.style.fontSize = '30px';
+          item.style.animation = `fall ${Math.random() * 2 + 1}s linear forwards`;
+          document.body.appendChild(item);
+          setTimeout(() => item.remove(), 3000);
+        }, i * 40);
+      }
+    }
+
+    // Heart Catcher Game
+    let catcherScore = 0;
+    let catcherTime = 30;
+    let catcherInterval;
+    let catcherActive = false;
+
+    function startCatcherGame() {
+      if (catcherActive) return;
+      catcherActive = true;
+      catcherScore = 0;
+      catcherTime = 30;
+      document.getElementById('catcherScore').innerText = '0';
+      document.getElementById('catcherTimer').innerText = '30';
+      
+      clearInterval(catcherInterval);
+      catcherInterval = setInterval(() => {
+        catcherTime--;
+        document.getElementById('catcherTimer').innerText = catcherTime;
+        if (catcherTime <= 0) {
+          clearInterval(catcherInterval);
+          catcherActive = false;
+          alert(`Game Over! You caught ${catcherScore} hearts! 💕\n\n+${Math.floor(catcherScore / 2)} to patience!`);
+          patience = Math.min(patience + Math.floor(catcherScore / 2), 100);
+          document.getElementById('patienceFill').style.width = patience + '%';
+        }
+      }, 1000);
+
+      spawnHearts();
+    }
+
+    function spawnHearts() {
+      if (!catcherActive) return;
+      
+      const area = document.getElementById('catcherArea');
+      const heart = document.createElement('div');
+      heart.className = 'heart-target';
+      heart.innerHTML = ['❤️', '💕', '💖', '💗'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 80 + 10 + '%';
+      heart.style.top = Math.random() * 60 + 20 + '%';
+      
+      heart.onclick = () => {
+        catcherScore++;
+        document.getElementById('catcherScore').innerText = catcherScore;
+        heart.remove();
+        createFloatingText('+1');
+      };
+      
+      area.appendChild(heart);
+      
+      setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+        if (catcherActive) spawnHearts();
+      }, 1500 - (catcherScore * 20));
+    }
+
+    // Memory Game
+    let memoryCards = [];
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let memoryMoves = 0;
+
+    const cardEmojis = ['💕', '💖', '❤️', '💗', '💘', '🌹', '💋', '🥰'];
+
+    function initMemory() {
+      const grid = document.getElementById('memoryGrid');
+      grid.innerHTML = '';
+      memoryCards = [...cardEmojis, ...cardEmojis].sort(() => Math.random() - 0.5);
+      flippedCards = [];
+      matchedPairs = 0;
+      memoryMoves = 0;
+      document.getElementById('memoryMoves').innerText = '0';
+      document.getElementById('memoryPairs').innerText = '0';
+
+      memoryCards.forEach((emoji, index) => {
+        const card = document.createElement('div');
+        card.className = 'memory-card';
+        card.dataset.index = index;
+        card.dataset.emoji = emoji;
+        card.innerHTML = '❓';
+        card.onclick = () => flipCard(card);
+        grid.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (flippedCards.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+
+      card.classList.add('flipped');
+      card.innerHTML = card.dataset.emoji;
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        memoryMoves++;
+        document.getElementById('memoryMoves').innerText = memoryMoves;
+
+        if (flippedCards[0].dataset.emoji === flippedCards[1].dataset.emoji) {
+          flippedCards.forEach(c => c.classList.add('matched'));
+          matchedPairs++;
+          document.getElementById('memoryPairs').innerText = matchedPairs + '/8';
+          flippedCards = [];
+
+          if (matchedPairs === 8) {
+            setTimeout(() => {
+              alert(`🎉 Amazing! You matched all pairs!\n\n+25 to patience!`);
+              patience = Math.min(patience + 25, 100);
+              document.getElementById('patienceFill').style.width = patience + '%';
+            }, 500);
+          }
+        } else {
+          setTimeout(() => {
+            flippedCards.forEach(c => {
+              c.classList.remove('flipped');
+              c.innerHTML = '❓';
+            });
+            flippedCards = [];
+          }, 1000);
+        }
+      }
+    }
+
+    function restartMemory() {
+      initMemory();
+    }
+
+    // Word Unscramble Game
+    const words = [
+      { scrambled: 'LVOE', answer: 'LOVE', hint: 'What I feel for you ❤️' },
+      { scrambled: 'ROWS', answer: 'SORRY', hint: 'What I am right now 😅' },
+      { scrambled: 'TEUAR', answer: 'AUTRE', hint: 'You are special! 🌟' },
+      { scrambled: 'LIFEU', answer: 'ILOVEU', hint: 'Complete sentence 💕' },
+      { scrambled: 'HREAT', answer: 'HEART', hint: 'You own mine 💖' }
+    ];
+
+    let currentWordIndex = 0;
+    let wordProgress = 0;
+
+    function initWordGame() {
+      currentWordIndex = 0;
+      wordProgress = 0;
+      updateWordProgress();
+      showWord();
+    }
+
+    function showWord() {
+      document.getElementById('scrambledWord').innerText = words[currentWordIndex].scrambled;
+      document.getElementById('wordHint').innerText = 'Hint: ' + words[currentWordIndex].hint;
+      document.getElementById('wordInput').value = '';
+      document.getElementById('currentWord').innerText = currentWordIndex + 1;
+    }
+
+    function checkWord() {
+      const input = document.getElementById('wordInput').value.toUpperCase().trim();
+      if (input === words[currentWordIndex].answer) {
+        wordProgress++;
+        updateWordProgress();
+        createFloatingText('Correct! 🎉');
+        
+        if (currentWordIndex < words.length - 1) {
+          currentWordIndex++;
+          setTimeout(showWord, 1000);
+        } else {
+          setTimeout(() => {
+            alert(`🏆 You solved all the word puzzles!\n\n+30 to patience!`);
+            patience = Math.min(patience + 30, 100);
+            document.getElementById('patienceFill').style.width = patience + '%';
+            currentWordIndex = 0;
+            wordProgress = 0;
+            updateWordProgress();
+            showWord();
+          }, 500);
+        }
+      } else {
+        alert('Try again! ❤️');
+      }
+    }
+
+    function updateWordProgress() {
+      for (let i = 1; i <= 5; i++) {
+        const dot = document.getElementById('word' + i);
+        dot.classList.remove('active', 'complete');
+        if (i <= wordProgress) dot.classList.add('complete');
+        else if (i === wordProgress + 1) dot.classList.add('active');
+      }
+    }
+
+    // Background hearts
+    function createHearts() {
+      const container = document.getElementById('hearts');
+      const heartEmojis = ['💕', '💖', '💗', '❤️', '💘'];
+      
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        container.appendChild(heart);
+      }
+    }
+
+    createHearts();
+
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        to { top: 110vh; transform: rotate(360deg); }
+      }
+    `;
+    document.head.appendChild(style);
+
+    document.getElementById('wordInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') checkWord();
+    });
+  </script>
+</body>
+</html>
